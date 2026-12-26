@@ -2,10 +2,18 @@ name: CI
 
 on: push
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build Houston
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
