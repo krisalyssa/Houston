@@ -1,0 +1,237 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+    objects = {
+
+/* Begin PBXBuildFile section */
+        034914AB2872B4C100F85212 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914AA2872B4C100F85212 /* AppDelegate.swift */; };
+        034914A62872B4C100F85212 /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914A52872B4C100F85212 /* Charts.swift */; };
+        034914A82872B4C100F85212 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914A72872B4C100F85212 /* MainWindowController.swift */; };
+        034914AE2872B4C100F85212 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914AD2872B4C100F85212 /* main.swift */; };
+        034914C52872B4C100F85212 /* TCPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914C42872B4C100F85212 /* TCPClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+        034914AA2872B4C100F85212 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+        034914A52872B4C100F85212 /* Charts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Charts.swift; sourceTree = "<group>"; };
+        034914A72872B4C100F85212 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
+        034914AD2872B4C100F85212 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+        034914C42872B4C100F85212 /* TCPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPClient.swift; sourceTree = "<group>"; };
+        034914B32872B4C100F85212 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        034914B62872B4C100F85212 /* Houston.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Houston.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+        034914C12872B4C100F85212 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+        034914C02872B4C100F85212 = {
+            isa = PBXGroup;
+            children = (
+                034914A42872B4C100F85212 /* Houston */,
+                034914C62872B4C100F85212 /* Products */,
+            );
+            sourceTree = "<group>";
+        };
+        034914A42872B4C100F85212 /* Houston */ = {
+            isa = PBXGroup;
+            children = (
+                034914AA2872B4C100F85212 /* AppDelegate.swift */,
+                034914A52872B4C100F85212 /* Charts.swift */,
+                034914A72872B4C100F85212 /* MainWindowController.swift */,
+                034914AD2872B4C100F85212 /* main.swift */,
+                034914C42872B4C100F85212 /* TCPClient.swift */,
+                034914B32872B4C100F85212 /* Info.plist */,
+            );
+            path = Houston;
+            sourceTree = "<group>";
+        };
+        034914C62872B4C100F85212 /* Products */ = {
+            isa = PBXGroup;
+            children = (
+                034914B62872B4C100F85212 /* Houston.app */,
+            );
+            name = Products;
+            sourceTree = "<group>";
+        };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+        034914AF2872B4C100F85212 /* Houston */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 034914A92872B4C100F85212 /* Build configuration list for PBXNativeTarget "Houston" */;
+            buildPhases = (
+                034914C12872B4C100F85212 /* Frameworks */,
+                034914B82872B4C100F85212 /* Sources */,
+                034914B72872B4C100F85212 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = Houston;
+            productName = Houston;
+            productReference = 034914B62872B4C100F85212 /* Houston.app */;
+            productType = "com.apple.product-type.application";
+        };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+        034914A22872B4C100F85212 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastUpgradeCheck = 1500;
+                TargetAttributes = {
+                    034914AF2872B4C100F85212 = {
+                        CreatedOnToolsVersion = 15.0;
+                    };
+                };
+            };
+            buildConfigurationList = 034914A12872B4C100F85212 /* Build configuration list for PBXProject "Houston" */;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (
+                en,
+                Base,
+            );
+            mainGroup = 034914C02872B4C100F85212;
+            productRefGroup = 034914C62872B4C100F85212 /* Products */;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                034914AF2872B4C100F85212 /* Houston */,
+            );
+        };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+        034914B72872B4C100F85212 /* Resources */ = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+        034914B82872B4C100F85212 /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                034914AB2872B4C100F85212 /* AppDelegate.swift in Sources */,
+                034914A62872B4C100F85212 /* Charts.swift in Sources */,
+                034914A82872B4C100F85212 /* MainWindowController.swift in Sources */,
+                034914AE2872B4C100F85212 /* main.swift in Sources */,
+                034914C52872B4C100F85212 /* TCPClient.swift in Sources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+        034914C22872B4C100F85212 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEVELOPMENT_LANGUAGE = en;
+                ENABLE_TESTABILITY = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                ONLY_ACTIVE_ARCH = YES;
+                SDKROOT = macosx;
+                SWIFT_VERSION = 5.0;
+            };
+            name = Debug;
+        };
+        034914C32872B4C100F85212 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEVELOPMENT_LANGUAGE = en;
+                ENABLE_NS_ASSERTIONS = NO;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                SDKROOT = macosx;
+                SWIFT_VERSION = 5.0;
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        034914A02872B4C100F85212 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                COMBINE_HIDPI_IMAGES = YES;
+                INFOPLIST_FILE = Houston/Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = (
+                    "$(inherited)",
+                    "@executable_path/../Frameworks",
+                );
+                MACOSX_DEPLOYMENT_TARGET = 13.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.Houston;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        034914A32872B4C100F85212 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                COMBINE_HIDPI_IMAGES = YES;
+                INFOPLIST_FILE = Houston/Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = (
+                    "$(inherited)",
+                    "@executable_path/../Frameworks",
+                );
+                MACOSX_DEPLOYMENT_TARGET = 13.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.Houston;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+            };
+            name = Release;
+        };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+        034914A12872B4C100F85212 /* Build configuration list for PBXProject "Houston" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                034914C22872B4C100F85212 /* Debug */,
+                034914C32872B4C100F85212 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        034914A92872B4C100F85212 /* Build configuration list for PBXNativeTarget "Houston" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                034914A02872B4C100F85212 /* Debug */,
+                034914A32872B4C100F85212 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+/* End XCConfigurationList section */
+    };
+    rootObject = 034914A22872B4C100F85212 /* Project object */;
+}
