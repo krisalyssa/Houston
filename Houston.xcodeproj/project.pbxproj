@@ -17,7 +17,21 @@
         A00000000000000000000022 /* GRPCCore */ = {isa = PBXBuildFile; productRef = A00000000000000000000012 /* GRPCCore */; };
         A00000000000000000000023 /* GRPCNIOTransportHTTP2 */ = {isa = PBXBuildFile; productRef = A00000000000000000000013 /* GRPCNIOTransportHTTP2 */; };
         A00000000000000000000024 /* GRPCProtobuf */ = {isa = PBXBuildFile; productRef = A00000000000000000000014 /* GRPCProtobuf */; };
+        B00000000000000000000013 /* DataBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* DataBuffer.swift */; };
+        B0000000000000000000000F /* TCPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* TCPClientTests.swift */; };
+        B00000000000000000000010 /* DataBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* DataBufferTests.swift */; };
+        B00000000000000000000011 /* StringNilIfEmptyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* StringNilIfEmptyTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+        B0000000000000000000000B /* PBXContainerItemProxy */ = {
+            isa = PBXContainerItemProxy;
+            containerPortal = 034914A22872B4C100F85212 /* Project object */;
+            proxyType = 1;
+            remoteGlobalIDString = 034914AF2872B4C100F85212;
+            remoteInfo = Houston;
+        };
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
         034914AA2872B4C100F85212 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -28,6 +42,11 @@
         A00000000000000000000031 /* GRPCSmokeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GRPCSmokeTest.swift; sourceTree = "<group>"; };
         034914B32872B4C100F85212 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
         034914B62872B4C100F85212 /* Houston.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Houston.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        B00000000000000000000012 /* DataBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBuffer.swift; sourceTree = "<group>"; };
+        B00000000000000000000001 /* TCPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPClientTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000002 /* DataBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBufferTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000003 /* StringNilIfEmptyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringNilIfEmptyTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000004 /* HoustonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HoustonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +61,13 @@
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
+        B00000000000000000000007 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +75,7 @@
             isa = PBXGroup;
             children = (
                 034914A42872B4C100F85212 /* Houston */,
+                B00000000000000000000005 /* HoustonTests */,
                 034914C62872B4C100F85212 /* Products */,
             );
             sourceTree = "<group>";
@@ -61,6 +88,7 @@
                 034914A72872B4C100F85212 /* MainWindowController.swift */,
                 034914AD2872B4C100F85212 /* main.swift */,
                 034914C42872B4C100F85212 /* TCPClient.swift */,
+                B00000000000000000000012 /* DataBuffer.swift */,
                 A00000000000000000000031 /* GRPCSmokeTest.swift */,
                 034914B32872B4C100F85212 /* Info.plist */,
             );
@@ -71,8 +99,19 @@
             isa = PBXGroup;
             children = (
                 034914B62872B4C100F85212 /* Houston.app */,
+                B00000000000000000000004 /* HoustonTests.xctest */,
             );
             name = Products;
+            sourceTree = "<group>";
+        };
+        B00000000000000000000005 /* HoustonTests */ = {
+            isa = PBXGroup;
+            children = (
+                B00000000000000000000001 /* TCPClientTests.swift */,
+                B00000000000000000000002 /* DataBufferTests.swift */,
+                B00000000000000000000003 /* StringNilIfEmptyTests.swift */,
+            );
+            path = HoustonTests;
             sourceTree = "<group>";
         };
 /* End PBXGroup section */
@@ -101,6 +140,24 @@
             productReference = 034914B62872B4C100F85212 /* Houston.app */;
             productType = "com.apple.product-type.application";
         };
+        B00000000000000000000006 /* HoustonTests */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = B0000000000000000000000C /* Build configuration list for PBXNativeTarget "HoustonTests" */;
+            buildPhases = (
+                B00000000000000000000007 /* Frameworks */,
+                B00000000000000000000008 /* Sources */,
+                B00000000000000000000009 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+                B0000000000000000000000A /* PBXTargetDependency */,
+            );
+            name = HoustonTests;
+            productName = HoustonTests;
+            productReference = B00000000000000000000004 /* HoustonTests.xctest */;
+            productType = "com.apple.product-type.bundle.unit-test";
+        };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -111,6 +168,9 @@
                 LastUpgradeCheck = 1500;
                 TargetAttributes = {
                     034914AF2872B4C100F85212 = {
+                        CreatedOnToolsVersion = 15.0;
+                    };
+                    B00000000000000000000006 /* HoustonTests */ = {
                         CreatedOnToolsVersion = 15.0;
                     };
                 };
@@ -135,12 +195,20 @@
             projectRoot = "";
             targets = (
                 034914AF2872B4C100F85212 /* Houston */,
+                B00000000000000000000006 /* HoustonTests */,
             );
         };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
         034914B72872B4C100F85212 /* Resources */ = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        B00000000000000000000009 /* Resources */ = {
             isa = PBXResourcesBuildPhase;
             buildActionMask = 2147483647;
             files = (
@@ -159,11 +227,30 @@
                 034914A82872B4C100F85212 /* MainWindowController.swift in Sources */,
                 034914AE2872B4C100F85212 /* main.swift in Sources */,
                 034914C52872B4C100F85212 /* TCPClient.swift in Sources */,
+                B00000000000000000000013 /* DataBuffer.swift in Sources */,
                 A00000000000000000000032 /* GRPCSmokeTest.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
+        B00000000000000000000008 /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                B0000000000000000000000F /* TCPClientTests.swift in Sources */,
+                B00000000000000000000010 /* DataBufferTests.swift in Sources */,
+                B00000000000000000000011 /* StringNilIfEmptyTests.swift in Sources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+        B0000000000000000000000A /* PBXTargetDependency */ = {
+            isa = PBXTargetDependency;
+            target = 034914AF2872B4C100F85212 /* Houston */;
+            targetProxy = B0000000000000000000000B /* PBXContainerItemProxy */;
+        };
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
         034914C22872B4C100F85212 /* Debug */ = {
@@ -234,6 +321,36 @@
             };
             name = Release;
         };
+        B0000000000000000000000D /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                BUNDLE_LOADER = "$(TEST_HOST)";
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                GENERATE_INFOPLIST_FILE = YES;
+                MACOSX_DEPLOYMENT_TARGET = 15.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.HoustonTests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Houston.app/Contents/MacOS/Houston";
+            };
+            name = Debug;
+        };
+        B0000000000000000000000E /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                BUNDLE_LOADER = "$(TEST_HOST)";
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                GENERATE_INFOPLIST_FILE = YES;
+                MACOSX_DEPLOYMENT_TARGET = 15.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.HoustonTests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Houston.app/Contents/MacOS/Houston";
+            };
+            name = Release;
+        };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -251,6 +368,15 @@
             buildConfigurations = (
                 034914A02872B4C100F85212 /* Debug */,
                 034914A32872B4C100F85212 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        B0000000000000000000000C /* Build configuration list for PBXNativeTarget "HoustonTests" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                B0000000000000000000000D /* Debug */,
+                B0000000000000000000000E /* Release */,
             );
             defaultConfigurationIsVisible = 0;
             defaultConfigurationName = Release;

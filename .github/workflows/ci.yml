@@ -29,3 +29,12 @@ jobs:
             -configuration Release \
             -destination 'platform=macOS' \
             -derivedDataPath "$RUNNER_TEMP/DerivedData"
+
+      - name: Run unit tests
+        run: |
+          xcodebuild test \
+            -project Houston.xcodeproj \
+            -scheme Houston \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData"
