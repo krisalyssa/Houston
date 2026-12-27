@@ -14,12 +14,26 @@ jobs:
     name: Build Houston
     runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      XCODE_VERSION: "27.3"
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Select Xcode 27.3
-        run: sudo xcode-select -s /Applications/Xcode_27.3.app
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
+        run: sudo xcode-select -s /Applications/Xcode_${XCODE_VERSION}.app
+
+      # Caches SPM package checkouts (SourcePackages/) and incremental build
+      # artifacts. The key changes when dependencies or sources change; the
+      # restore key falls back to the most recent cache so unchanged
+      # dependencies are reused instead of rebuilt from scratch.
+      - name: Cache Xcode DerivedData
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/DerivedData
+          key: ${{ runner.os }}-${{ runner.arch }}-deriveddata-xcode-${{ env.XCODE_VERSION }}-${{ hashFiles('Houston.xcodeproj/**', 'Houston/**/*.swift', 'HoustonTests/**/*.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-deriveddata-xcode-${{ env.XCODE_VERSION }}-
 
       - name: Build Houston.app
         run: |
