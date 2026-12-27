@@ -21,6 +21,18 @@ jobs:
       - name: Select Xcode 27.3
         run: sudo xcode-select -s /Applications/Xcode_27.3.app
 
+      # Caches SPM package checkouts (SourcePackages/) and incremental build
+      # artifacts. The key changes when dependencies or sources change; the
+      # restore key falls back to the most recent cache so unchanged
+      # dependencies are reused instead of rebuilt from scratch.
+      - name: Cache Xcode DerivedData
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/DerivedData
+          key: ${{ runner.os }}-${{ runner.arch }}-deriveddata-xcode-27.3-${{ hashFiles('Houston.xcodeproj/**', 'Houston/**/*.swift', 'HoustonTests/**/*.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-deriveddata-xcode-27.3-
+
       - name: Build Houston.app
         run: |
           xcodebuild build \
