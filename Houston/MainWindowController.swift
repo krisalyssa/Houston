@@ -17,8 +17,7 @@ final class MainWindowController: NSWindowController {
     // MARK: - State
 
     private var tcpClient: TCPClient?
-    private var dataBuffer: [Double] = []
-    private static let maxDataPoints = 1000
+    private var dataBuffer = DataBuffer()
 
     // MARK: - Init
 
@@ -174,7 +173,7 @@ final class MainWindowController: NSWindowController {
 extension MainWindowController: NSTableViewDataSource, NSTableViewDelegate {
 
     func numberOfRows(in tableView: NSTableView) -> Int {
-        dataBuffer.count
+        dataBuffer.values.count
     }
 
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
@@ -195,7 +194,7 @@ extension MainWindowController: NSTableViewDataSource, NSTableViewDelegate {
                 textField.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
             ])
         }
-        cell.textField?.stringValue = String(format: "%.2f", dataBuffer[row])
+        cell.textField?.stringValue = String(format: "%.2f", dataBuffer.values[row])
         return cell
     }
 }
@@ -212,18 +211,9 @@ extension MainWindowController: TCPClientDelegate {
 
     func tcpClient(_ client: TCPClient, didReceiveData data: String) {
         DispatchQueue.main.async {
-            let separators = CharacterSet(charactersIn: ",\n\r\t;")
-            for token in data.components(separatedBy: separators) {
-                let trimmed = token.trimmingCharacters(in: .whitespaces)
-                if let value = Double(trimmed) {
-                    self.dataBuffer.append(value)
-                    if self.dataBuffer.count > MainWindowController.maxDataPoints {
-                        self.dataBuffer.removeFirst(self.dataBuffer.count - MainWindowController.maxDataPoints)
-                    }
-                }
-            }
+            self.dataBuffer.append(parsedFrom: data)
             self.tableView.reloadData()
-            self.chartView.updateData(self.dataBuffer)
+            self.chartView.updateData(self.dataBuffer.values)
             self.scrollToLatestRow()
             self.updateButtonStates()
         }
