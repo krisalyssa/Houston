@@ -13,6 +13,7 @@
         034914AE2872B4C100F85212 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914AD2872B4C100F85212 /* main.swift */; };
         034914C52872B4C100F85212 /* TCPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914C42872B4C100F85212 /* TCPClient.swift */; };
         A00000000000000000000032 /* GRPCSmokeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* GRPCSmokeTest.swift */; };
+        A000000000000000000000041 /* krpc.pb.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000040 /* krpc.pb.swift */; };
         A00000000000000000000021 /* SwiftProtobuf */ = {isa = PBXBuildFile; productRef = A00000000000000000000011 /* SwiftProtobuf */; };
         A00000000000000000000022 /* GRPCCore */ = {isa = PBXBuildFile; productRef = A00000000000000000000012 /* GRPCCore */; };
         A00000000000000000000023 /* GRPCNIOTransportHTTP2 */ = {isa = PBXBuildFile; productRef = A00000000000000000000013 /* GRPCNIOTransportHTTP2 */; };
@@ -40,6 +41,8 @@
         034914AD2872B4C100F85212 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
         034914C42872B4C100F85212 /* TCPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPClient.swift; sourceTree = "<group>"; };
         A00000000000000000000031 /* GRPCSmokeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GRPCSmokeTest.swift; sourceTree = "<group>"; };
+        A000000000000000000000040 /* krpc.pb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = krpc.pb.swift; sourceTree = "<group>"; };
+        A000000000000000000000043 /* krpc.proto */ = {isa = PBXFileReference; lastKnownFileType = text; path = krpc.proto; sourceTree = "<group>"; };
         034914B32872B4C100F85212 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
         034914B62872B4C100F85212 /* Houston.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Houston.app; sourceTree = BUILT_PRODUCTS_DIR; };
         B00000000000000000000012 /* DataBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBuffer.swift; sourceTree = "<group>"; };
@@ -90,9 +93,19 @@
                 034914C42872B4C100F85212 /* TCPClient.swift */,
                 B00000000000000000000012 /* DataBuffer.swift */,
                 A00000000000000000000031 /* GRPCSmokeTest.swift */,
+                A000000000000000000000042 /* Generated */,
                 034914B32872B4C100F85212 /* Info.plist */,
             );
             path = Houston;
+            sourceTree = "<group>";
+        };
+        A000000000000000000000042 /* Generated */ = {
+            isa = PBXGroup;
+            children = (
+                A000000000000000000000043 /* krpc.proto */,
+                A000000000000000000000040 /* krpc.pb.swift */,
+            );
+            path = Generated;
             sourceTree = "<group>";
         };
         034914C62872B4C100F85212 /* Products */ = {
@@ -229,6 +242,7 @@
                 034914C52872B4C100F85212 /* TCPClient.swift in Sources */,
                 B00000000000000000000013 /* DataBuffer.swift in Sources */,
                 A00000000000000000000032 /* GRPCSmokeTest.swift in Sources */,
+                A000000000000000000000041 /* krpc.pb.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
