@@ -12,16 +12,16 @@
         034914A82872B4C100F85212 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914A72872B4C100F85212 /* MainWindowController.swift */; };
         034914AE2872B4C100F85212 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914AD2872B4C100F85212 /* main.swift */; };
         034914C52872B4C100F85212 /* TCPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034914C42872B4C100F85212 /* TCPClient.swift */; };
-        A00000000000000000000032 /* GRPCSmokeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* GRPCSmokeTest.swift */; };
         A000000000000000000000041 /* krpc.pb.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000040 /* krpc.pb.swift */; };
         A00000000000000000000021 /* SwiftProtobuf */ = {isa = PBXBuildFile; productRef = A00000000000000000000011 /* SwiftProtobuf */; };
-        A00000000000000000000022 /* GRPCCore */ = {isa = PBXBuildFile; productRef = A00000000000000000000012 /* GRPCCore */; };
-        A00000000000000000000023 /* GRPCNIOTransportHTTP2 */ = {isa = PBXBuildFile; productRef = A00000000000000000000013 /* GRPCNIOTransportHTTP2 */; };
-        A00000000000000000000024 /* GRPCProtobuf */ = {isa = PBXBuildFile; productRef = A00000000000000000000014 /* GRPCProtobuf */; };
         B00000000000000000000013 /* DataBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* DataBuffer.swift */; };
         B0000000000000000000000F /* TCPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* TCPClientTests.swift */; };
         B00000000000000000000010 /* DataBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* DataBufferTests.swift */; };
         B00000000000000000000011 /* StringNilIfEmptyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* StringNilIfEmptyTests.swift */; };
+        B00000000000000000000041 /* KRPCFraming.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000031 /* KRPCFraming.swift */; };
+        B00000000000000000000043 /* KRPCCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000033 /* KRPCCodec.swift */; };
+        B00000000000000000000044 /* KRPCCodecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000034 /* KRPCCodecTests.swift */; };
+        B00000000000000000000045 /* KRPCFramingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000035 /* KRPCFramingTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,7 +40,6 @@
         034914A72872B4C100F85212 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
         034914AD2872B4C100F85212 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
         034914C42872B4C100F85212 /* TCPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPClient.swift; sourceTree = "<group>"; };
-        A00000000000000000000031 /* GRPCSmokeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GRPCSmokeTest.swift; sourceTree = "<group>"; };
         A000000000000000000000040 /* krpc.pb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = krpc.pb.swift; sourceTree = "<group>"; };
         A000000000000000000000043 /* krpc.proto */ = {isa = PBXFileReference; lastKnownFileType = text; path = krpc.proto; sourceTree = "<group>"; };
         034914B32872B4C100F85212 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -50,6 +49,10 @@
         B00000000000000000000002 /* DataBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBufferTests.swift; sourceTree = "<group>"; };
         B00000000000000000000003 /* StringNilIfEmptyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringNilIfEmptyTests.swift; sourceTree = "<group>"; };
         B00000000000000000000004 /* HoustonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HoustonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+        B00000000000000000000031 /* KRPCFraming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCFraming.swift; sourceTree = "<group>"; };
+        B00000000000000000000033 /* KRPCCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCCodec.swift; sourceTree = "<group>"; };
+        B00000000000000000000034 /* KRPCCodecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCCodecTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000035 /* KRPCFramingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCFramingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,9 +61,6 @@
             buildActionMask = 2147483647;
             files = (
                 A00000000000000000000021 /* PBXBuildFile */,
-                A00000000000000000000022 /* PBXBuildFile */,
-                A00000000000000000000023 /* PBXBuildFile */,
-                A00000000000000000000024 /* PBXBuildFile */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
@@ -92,8 +92,9 @@
                 034914AD2872B4C100F85212 /* main.swift */,
                 034914C42872B4C100F85212 /* TCPClient.swift */,
                 B00000000000000000000012 /* DataBuffer.swift */,
-                A00000000000000000000031 /* GRPCSmokeTest.swift */,
                 A000000000000000000000042 /* Generated */,
+                B00000000000000000000031 /* KRPCFraming.swift */,
+                B00000000000000000000033 /* KRPCCodec.swift */,
                 034914B32872B4C100F85212 /* Info.plist */,
             );
             path = Houston;
@@ -123,6 +124,8 @@
                 B00000000000000000000001 /* TCPClientTests.swift */,
                 B00000000000000000000002 /* DataBufferTests.swift */,
                 B00000000000000000000003 /* StringNilIfEmptyTests.swift */,
+                B00000000000000000000034 /* KRPCCodecTests.swift */,
+                B00000000000000000000035 /* KRPCFramingTests.swift */,
             );
             path = HoustonTests;
             sourceTree = "<group>";
@@ -144,9 +147,6 @@
             );
             packageProductDependencies = (
                 A00000000000000000000011 /* XCSwiftPackageProductDependency */,
-                A00000000000000000000012 /* XCSwiftPackageProductDependency */,
-                A00000000000000000000013 /* XCSwiftPackageProductDependency */,
-                A00000000000000000000014 /* XCSwiftPackageProductDependency */,
             );
             name = Houston;
             productName = Houston;
@@ -199,9 +199,6 @@
             mainGroup = 034914C02872B4C100F85212;
             packageReferences = (
                 A00000000000000000000001 /* XCRemoteSwiftPackageReference "swift-protobuf" */,
-                A00000000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-2" */,
-                A00000000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */,
-                A00000000000000000000004 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */,
             );
             productRefGroup = 034914C62872B4C100F85212 /* Products */;
             projectDirPath = "";
@@ -241,8 +238,9 @@
                 034914AE2872B4C100F85212 /* main.swift in Sources */,
                 034914C52872B4C100F85212 /* TCPClient.swift in Sources */,
                 B00000000000000000000013 /* DataBuffer.swift in Sources */,
-                A00000000000000000000032 /* GRPCSmokeTest.swift in Sources */,
                 A000000000000000000000041 /* krpc.pb.swift in Sources */,
+                B00000000000000000000041 /* KRPCFraming.swift in Sources */,
+                B00000000000000000000043 /* KRPCCodec.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
@@ -253,6 +251,8 @@
                 B0000000000000000000000F /* TCPClientTests.swift in Sources */,
                 B00000000000000000000010 /* DataBufferTests.swift in Sources */,
                 B00000000000000000000011 /* StringNilIfEmptyTests.swift in Sources */,
+                B00000000000000000000044 /* KRPCCodecTests.swift in Sources */,
+                B00000000000000000000045 /* KRPCFramingTests.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
@@ -406,30 +406,6 @@
                 minimumVersion = 1.44.0;
             };
         };
-        A00000000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-2" */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/grpc/grpc-swift-2.git";
-            requirement = {
-                kind = upToNextMajorVersion;
-                minimumVersion = 2.4.4;
-            };
-        };
-        A00000000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/grpc/grpc-swift-nio-transport.git";
-            requirement = {
-                kind = upToNextMajorVersion;
-                minimumVersion = 2.13.3;
-            };
-        };
-        A00000000000000000000004 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/grpc/grpc-swift-protobuf.git";
-            requirement = {
-                kind = upToNextMajorVersion;
-                minimumVersion = 2.5.0;
-            };
-        };
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -437,21 +413,6 @@
             isa = XCSwiftPackageProductDependency;
             package = A00000000000000000000001 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
             productName = SwiftProtobuf;
-        };
-        A00000000000000000000012 /* GRPCCore */ = {
-            isa = XCSwiftPackageProductDependency;
-            package = A00000000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-2" */;
-            productName = GRPCCore;
-        };
-        A00000000000000000000013 /* GRPCNIOTransportHTTP2 */ = {
-            isa = XCSwiftPackageProductDependency;
-            package = A00000000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */;
-            productName = GRPCNIOTransportHTTP2;
-        };
-        A00000000000000000000014 /* GRPCProtobuf */ = {
-            isa = XCSwiftPackageProductDependency;
-            package = A00000000000000000000004 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */;
-            productName = GRPCProtobuf;
         };
 /* End XCSwiftPackageProductDependency section */
     };
