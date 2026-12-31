@@ -22,6 +22,8 @@
         B00000000000000000000043 /* KRPCCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000033 /* KRPCCodec.swift */; };
         B00000000000000000000044 /* KRPCCodecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000034 /* KRPCCodecTests.swift */; };
         B00000000000000000000045 /* KRPCFramingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000035 /* KRPCFramingTests.swift */; };
+        B00000000000000000000047 /* KRPCConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000037 /* KRPCConnectionTests.swift */; };
+        B00000000000000000000046 /* KRPCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000036 /* KRPCConnection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +55,8 @@
         B00000000000000000000033 /* KRPCCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCCodec.swift; sourceTree = "<group>"; };
         B00000000000000000000034 /* KRPCCodecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCCodecTests.swift; sourceTree = "<group>"; };
         B00000000000000000000035 /* KRPCFramingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCFramingTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000037 /* KRPCConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCConnectionTests.swift; sourceTree = "<group>"; };
+        B00000000000000000000036 /* KRPCConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCConnection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +99,7 @@
                 A000000000000000000000042 /* Generated */,
                 B00000000000000000000031 /* KRPCFraming.swift */,
                 B00000000000000000000033 /* KRPCCodec.swift */,
+                B00000000000000000000036 /* KRPCConnection.swift */,
                 034914B32872B4C100F85212 /* Info.plist */,
             );
             path = Houston;
@@ -126,6 +131,7 @@
                 B00000000000000000000003 /* StringNilIfEmptyTests.swift */,
                 B00000000000000000000034 /* KRPCCodecTests.swift */,
                 B00000000000000000000035 /* KRPCFramingTests.swift */,
+                B00000000000000000000037 /* KRPCConnectionTests.swift */,
             );
             path = HoustonTests;
             sourceTree = "<group>";
@@ -241,6 +247,7 @@
                 A000000000000000000000041 /* krpc.pb.swift in Sources */,
                 B00000000000000000000041 /* KRPCFraming.swift in Sources */,
                 B00000000000000000000043 /* KRPCCodec.swift in Sources */,
+                B00000000000000000000046 /* KRPCConnection.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
@@ -253,6 +260,7 @@
                 B00000000000000000000011 /* StringNilIfEmptyTests.swift in Sources */,
                 B00000000000000000000044 /* KRPCCodecTests.swift in Sources */,
                 B00000000000000000000045 /* KRPCFramingTests.swift in Sources */,
+                B00000000000000000000047 /* KRPCConnectionTests.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
