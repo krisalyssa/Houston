@@ -26,16 +26,17 @@ enum TCPClientError: LocalizedError {
 /// main thread before touching UI.
 protocol TCPClientDelegate: AnyObject {
     func tcpClientDidConnect(_ client: TCPClient)
-    func tcpClient(_ client: TCPClient, didReceiveData data: String)
+    func tcpClient(_ client: TCPClient, didReceiveData data: Data)
     func tcpClientDidDisconnect(_ client: TCPClient)
     func tcpClient(_ client: TCPClient, didFailWithError error: Error)
 }
 
-/// A small TCP client built on Network.framework.
+/// A small binary TCP client built on Network.framework.
 ///
-/// Connect to a host/port, then continuously receive text data. Each received
-/// chunk is handed to the delegate as a String; parsing of individual values
-/// is left to the consumer.
+/// Connect to a host/port, then continuously receive data. Each received
+/// chunk is handed to the delegate as raw `Data`; framing and parsing are
+/// left to the consumer (see `KRPCConnection`). Data can be sent back with
+/// `send(_:)`.
 final class TCPClient {
     /// Remote host (IP address or DNS name).
     let host: String
@@ -82,7 +83,8 @@ final class TCPClient {
         connection.start(queue: DispatchQueue.global(qos: .userInitiated))
     }
 
-    /// Stop the connection and notify the delegate of the disconnect.
+    /// Stop the connection. No further delegate callbacks follow a local
+    /// disconnect.
     func disconnect() {
         hasFinished = true
         connection?.cancel()
@@ -100,10 +102,8 @@ final class TCPClient {
                 return
             }
 
-            if let data = data, !data.isEmpty, let text = String(data: data, encoding: .utf8) {
-                if !text.isEmpty {
-                    self.delegate?.tcpClient(self, didReceiveData: text)
-                }
+            if let data = data, !data.isEmpty {
+                self.delegate?.tcpClient(self, didReceiveData: data)
             }
 
             if isComplete {
@@ -113,6 +113,20 @@ final class TCPClient {
 
             self.receiveNext()
         }
+    }
+
+    // MARK: - Sending
+
+    /// Send raw bytes to the server. Send failures are reported to the
+    /// delegate through `tcpClient(_:didFailWithError:)`.
+    func send(_ data: Data) {
+        guard let connection = connection, !hasFinished else { return }
+        connection.send(content: data, completion: .contentProcessed { [weak self] error in
+            guard let self = self, !self.hasFinished else { return }
+            if let error = error {
+                self.finish(withError: error)
+            }
+        })
     }
 
     /// Terminal state: cancel the connection exactly once and notify the

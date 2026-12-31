@@ -209,9 +209,12 @@ extension MainWindowController: TCPClientDelegate {
         }
     }
 
-    func tcpClient(_ client: TCPClient, didReceiveData data: String) {
+    func tcpClient(_ client: TCPClient, didReceiveData data: Data) {
+        // The kRPC UI wiring is a follow-up; until then, decode the legacy
+        // text-server stream as UTF-8 and let DataBuffer ignore non-numeric tokens.
+        let text = String(decoding: data, as: UTF8.self)
         DispatchQueue.main.async {
-            self.dataBuffer.append(parsedFrom: data)
+            self.dataBuffer.append(parsedFrom: text)
             self.tableView.reloadData()
             self.chartView.updateData(self.dataBuffer.values)
             self.scrollToLatestRow()

@@ -36,7 +36,7 @@ final class TCPClientTests: XCTestCase {
     // MARK: - Lifecycle against a local server
 
     func testClientReceivesPayloadThenDisconnectsWhenServerCloses() throws {
-        let payload = Data("1.5, 2.5\n3.5".utf8)
+        let payload = Data([0x00, 0x01, 0xFE, 0xFF, 0x80])
         let server = try TCPServerFixture(payload: payload)
         server.start()
         defer { server.stop() }
@@ -47,8 +47,7 @@ final class TCPClientTests: XCTestCase {
                       "unexpected failure: \(delegate.faults)")
         XCTAssertEqual(delegate.connectCount, 1)
         XCTAssertEqual(delegate.disconnectCount, 1)
-        XCTAssertEqual(delegate.receivedData.joined(),
-                       String(decoding: payload, as: UTF8.self))
+        XCTAssertEqual(Data(delegate.receivedData.joined()), payload)
     }
 
     func testClientDisconnectsWithoutDataWhenServerClosesImmediately() throws {
@@ -92,7 +91,7 @@ final class TCPClientTests: XCTestCase {
 private final class RecordingTCPClientDelegate: TCPClientDelegate {
     private let lock = NSLock()
     private var _connectCount = 0
-    private var _received: [String] = []
+    private var _received: [Data] = []
     private var _disconnectCount = 0
     private var _faults: [Error] = []
 
@@ -100,7 +99,7 @@ private final class RecordingTCPClientDelegate: TCPClientDelegate {
     var onTerminal: (() -> Void)?
 
     var connectCount: Int { lock.withLock { _connectCount } }
-    var receivedData: [String] { lock.withLock { _received } }
+    var receivedData: [Data] { lock.withLock { _received } }
     var disconnectCount: Int { lock.withLock { _disconnectCount } }
     var faults: [Error] { lock.withLock { _faults } }
 
@@ -110,7 +109,7 @@ private final class RecordingTCPClientDelegate: TCPClientDelegate {
         lock.unlock()
     }
 
-    func tcpClient(_ client: TCPClient, didReceiveData data: String) {
+    func tcpClient(_ client: TCPClient, didReceiveData data: Data) {
         lock.lock()
         _received.append(data)
         lock.unlock()
