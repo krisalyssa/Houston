@@ -101,9 +101,12 @@ All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`)
 - [x] Extract the stream-handling logic out of the `NSWindowController` into
   `KRPCStreamController` — owns the `DataBuffer`, connection state, and
   delegate callbacks; `MainWindowController` just wires UI to it.
-- [ ] Happy path: handshake → `AddStream` sent with the right
+- [x] Happy path: handshake → `AddStream` sent with the right
   `ProcedureCall` argument → stream id returned → `StreamUpdate` values land
-  in the buffer (assert encoded doubles round-trip).
+  in the buffer (assert encoded doubles round-trip) —
+  `HoustonTests/KRPCStreamControllerTests.swift`, covering a full
+  connect → AddStream → StreamUpdate flow against `KRPCServerFixture`,
+  including a non-matching stream id that must be ignored.
 - [ ] Error paths: `AddStream` error response; null/errored stream results;
   server `Disconnect`; connection failure.
 - [x] Reuse the fixture pattern from `KRPCConnectionTests.swift` —
