@@ -9,17 +9,19 @@ in the table and chart.
 - [x] Wire codec: `KRPCFraming` + `KRPCCodec` (PR #6, merged)
 - [x] Connection layer: `KRPCConnection` — handshake v3, id-matched
   request/response, `StreamUpdate`, `Disconnect` (PR #7, merged)
-- [~] `DataBuffer.append(value:)` — added in working tree, **not yet committed**
+- [x] `DataBuffer.append(value:)` + unit tests (commit 6df3d68)
 
 ## Current state
 
-- `MainWindowController` holds a `TCPClient` directly and conforms to
-  `TCPClientDelegate`; received `Data` is decoded as UTF-8 into
-  `DataBuffer.append(parsedFrom:)`. The code comment at the top of that
-  extension says the kRPC wiring is a follow-up.
-- `KRPCConnection` exists and is fully tested, but nothing in the app uses it.
-- The UI shows one generic double series (single "Value" column, single line
-  chart) — there is no stream-selection UI yet.
+- `MainWindowController` wires the UI to `KRPCStreamController`, which owns
+  the `KRPCConnection` and `DataBuffer`. The legacy `TCPClient` text path
+  (`TCPClientDelegate` conformance and the `DataBuffer.append(parsedFrom:)`
+  call) is gone from the app.
+- v1 hardcodes one stream: `SpaceCenter.get_Funds` (double). The UI still
+  shows one generic double series (single "Value" column, single line chart) —
+  no stream-selection UI yet.
+- `DataBuffer.append(parsedFrom:)` and its tests are dead code in the app
+  (§7 decides whether to keep or remove them).
 - `KRPCCodec` implements scalar types only; `PROCEDURE_CALL`, `STRUCT`,
   `TUPLE`, `LIST`, `SET`, `DICTIONARY` throw `unsupportedType`.
 
@@ -27,14 +29,14 @@ in the table and chart.
 
 - [x] Add unit tests for the new `DataBuffer.append(value:)` method in
   `DataBufferTests.swift` — single-value append, trimming at capacity, and
-  interleaving with `append(parsedFrom:)` chunks. Six tests added in the
-  working tree, all passing; **not yet committed**. Still no callers in the
-  app.
+  interleaving with `append(parsedFrom:)` chunks. Six tests, committed in
+  6df3d68.
 
 ## 1. Decide what to stream (blocking design decision)
 
-- [ ] Pick the telemetry target for v1. Options, smallest-first:
-  - a) hardcode one stream (e.g. a SpaceCenter vessel value)
+- [x] **Chosen: option (a)** — hardcode one stream for v1. Target:
+  `SpaceCenter.get_Funds` (returns double, service-level, no arguments needed).
+- [ ] Options considered but deferred:
   - b) a text field where the user types the service/procedure to stream
   - c) catalog browsing via `KRPC.GetServices` (largest; probably a later PR)
 - The current UI can only display one numeric series, so multi-stream UI is
@@ -42,80 +44,83 @@ in the table and chart.
 
 ## 2. Swap the transport in `MainWindowController`
 
-- [ ] Replace `tcpClient: TCPClient?` with `connection: KRPCConnection?`;
-  drop the `TCPClientDelegate` conformance (`KRPCConnection` wraps
-  `TCPClient` internally, so the text delegate path goes away entirely).
-- [ ] `connectButtonClicked`: validate host/port as today, then create
-  `KRPCConnection(host:port:)`, set delegate, `connect()`.
-- [ ] `updateButtonStates()`: key enable/disable off the connection.
-- [ ] `disconnectButtonClicked`: `connection.disconnect()` — no delegate
-  callbacks follow a local disconnect, so nil the connection immediately.
+- [x] Replace `tcpClient: TCPClient?` with `streamController:
+  KRPCStreamController` (which wraps `KRPCConnection`); drop the
+  `TCPClientDelegate` conformance — the text delegate path goes away entirely.
+- [x] `connectButtonClicked`: validate host/port as today, then
+  `streamController.connect(host:port:)`.
+- [x] `updateButtonStates()`: key enable/disable off `streamController.connection`
+  and buffer state.
+- [x] `disconnectButtonClicked`: `streamController.disconnect()` — nils the
+  connection immediately; no delegate callbacks follow a local disconnect.
 
 ## 3. Implement `KRPCConnectionDelegate`
 
-- [ ] `krpcConnectionDidEstablish` → this (not TCP-ready) is when to send
-  the `AddStream` call (step 4) and show the "Connected" alert.
-- [ ] `krpcConnection(_:didReceiveStreamUpdate:)` → for each `StreamResult`
-  whose `id` matches our stream id: decode the value (step 5), append to
-  `DataBuffer`, reload table + chart, scroll to latest row.
-- [ ] `krpcConnection(_:didReceiveResponse:id:results:error:)` → match the
-  `AddStream` request id: `results[0]` carries the stream id; surface
-  `results[0].error` / top-level `error` as an alert and stop trying to
-  stream if the call failed.
-- [ ] `krpcConnectionDidDisconnect`, `didReceiveServerDisconnect` (reason +
-  message available), `didFailWithError` → nil the connection, update button
-  states, alert with the error/disconnect detail.
-- [ ] Every UI mutation inside `DispatchQueue.main.async` — delegate
+All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`).
+
+- [x] `krpcConnectionDidEstablish` → send the `AddStream` call (step 4) and
+  fire `onConnected` (which shows the "Connected" alert).
+- [x] `krpcConnection(_:didReceiveStreamUpdate:)` → match `StreamResult` ids
+  against the stream id, decode the value (step 5), append to `DataBuffer`,
+  and fire `onDataUpdated` (which reloads the table + chart and scrolls to the
+  latest row).
+- [x] `krpcConnection(_:didReceiveResponse:id:results:error:)` → match the
+  `AddStream` request id; surface top-level and per-result errors as alerts
+  and tear the connection down on failure.
+- [x] `krpcConnectionDidDisconnect`, `didReceiveServerDisconnect` (reason +
+  message), `didFailWithError` → reset state and fire `onDisconnected` with
+  the reason/message detail.
+- [x] Every UI callback fires inside `DispatchQueue.main.async` — delegate
   callbacks arrive on a background queue.
 
 ## 4. Subscribe via `KRPC.AddStream`
 
-- [ ] After the handshake, call
-  `connection.call(service: "KRPC", procedure: "AddStream", arguments: [...])`.
-- [ ] The argument is a `ProcedureCall`: per the krpc.proto comment, a
-  `PROCEDURE_CALL`-typed value **is the serialized message itself**, so set
-  `Argument.value` to `Krpc_Schema_ProcedureCall().serializedData()`
-  (`KRPCCodec` does not implement this type — serialize the message directly,
-  no varint length prefix).
+- [x] After the handshake, call `connection.call(service: "KRPC", procedure:
+  "AddStream", arguments: [...])`.
+- [x] The argument is a `ProcedureCall`: per the krpc.proto comment, a
+  `PROCEDURE_CALL`-typed value **is the serialized message itself**, so
+  `Argument.value` is set to `Krpc_Schema_ProcedureCall().serializedData()`
+  (no varint length prefix; `KRPCCodec` does not implement this type).
 - [ ] Verify the exact `AddStream` signature/encoding against a real kRPC
-  server (or extend `KRPCServerFixture`) during implementation — the repo
+  server (or extend `KRPCServerFixture` with AddStream handling) — the repo
   only pins the schema, not the catalog.
-- [ ] Record the returned stream id (uint64, codec-encoded — decode with
-  `KRPCCodec.decode(_:type:)` using a `.uint64` type) and ignore
-  `StreamResult`s with any other id.
+- [x] Record the returned stream id (uint64, decoded with `KRPCCodec` using a
+  `.uint64` type) and ignore `StreamResult`s with any other id.
 
 ## 5. Decode stream values into the buffer
 
-- [ ] Remember the `Type` of the procedure being streamed (e.g. `.double`)
-  and decode each `StreamResult.result.value` with `KRPCCodec`.
-- [ ] Handle `result.is_null` and `result.error` (skip silently or surface —
-  decide; probably skip nulls, alert once per distinct error).
-- [ ] Feed decoded doubles through `DataBuffer.append(value:)` (capacity
-  trimming already handled); decide the policy for non-double result types
-  (v1: skip).
+- [x] Decode each `StreamResult.result.value` with `KRPCCodec` using the
+  procedure's `Type` (v1: `.double` for `SpaceCenter.get_Funds`).
+- [x] Handle `result.is_null` (skip silently) and `result.error` (alert once
+  per distinct message).
+- [x] Feed decoded doubles through `DataBuffer.append(value:)` (capacity
+  trimming already handled); non-double result types are skipped for v1.
 
 ## 6. Tests
 
-- [ ] Extract the stream-handling logic out of the `NSWindowController` into
-  a testable type (e.g. a small controller/view-model owning the
-  `DataBuffer` + delegate callbacks) so it can be unit-tested like the rest
-  of the stack; `MainWindowController` then just wires UI to it.
+- [x] Extract the stream-handling logic out of the `NSWindowController` into
+  `KRPCStreamController` — owns the `DataBuffer`, connection state, and
+  delegate callbacks; `MainWindowController` just wires UI to it.
 - [ ] Happy path: handshake → `AddStream` sent with the right
   `ProcedureCall` argument → stream id returned → `StreamUpdate` values land
   in the buffer (assert encoded doubles round-trip).
 - [ ] Error paths: `AddStream` error response; null/errored stream results;
   server `Disconnect`; connection failure.
-- [ ] Reuse the fixture pattern from `KRPCConnectionTests.swift`
-  (`KRPCServerFixture` / `ServerConnection`). Lesson from PR #7: a fixture
-  that closes after the handler returns races the client's terminal state —
-  hold the socket open with a semaphore until the test signals.
-- [ ] Any new source files must be added to `Houston.xcodeproj/project.pbxproj`.
+- [x] Reuse the fixture pattern from `KRPCConnectionTests.swift` —
+  `KRPCServerFixture` / `ServerConnection` extracted into their own file
+  (`HoustonTests/KRPCServerFixture.swift`). Lesson from PR #7: a fixture that
+  closes after the handler returns races the client's terminal state — hold
+  the socket open with a semaphore until the test signals (noted in the
+  fixture's header comment).
+- [x] Add new source files to `Houston.xcodeproj/project.pbxproj` —
+  `KRPCStreamController.swift` (app target) and `KRPCServerFixture.swift`
+  (test target).
 
 ## 7. Cleanup and docs
 
 - [ ] Once the text path is gone, decide whether to keep
   `DataBuffer.append(parsedFrom:)` (and its `DataBufferTests` cases) or
-  remove both — it becomes dead code in the app.
+  remove both — it is dead code in the app.
 - [ ] Update `README.md`: values now arrive as kRPC telemetry, not parsed
   text.
 - [ ] Confirm `xcodebuild build` and `xcodebuild test` pass locally before
