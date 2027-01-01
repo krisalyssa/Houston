@@ -25,6 +25,12 @@ struct DataBuffer {
         trimToCapacity()
     }
 
+    /// Appends a single value to the buffer.
+    mutating func append(value: Double) {
+        values.append(value)
+        trimToCapacity()
+    }
+
     mutating func removeAll() {
         values.removeAll()
     }
