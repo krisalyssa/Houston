@@ -16,8 +16,7 @@ final class MainWindowController: NSWindowController {
 
     // MARK: - State
 
-    private var tcpClient: TCPClient?
-    private var dataBuffer = DataBuffer()
+    private var streamController = KRPCStreamController()
 
     // MARK: - Init
 
@@ -112,9 +111,9 @@ final class MainWindowController: NSWindowController {
     }
 
     private func updateButtonStates() {
-        connectButton.isEnabled = tcpClient == nil
-        disconnectButton.isEnabled = tcpClient != nil
-        clearButton.isEnabled = !dataBuffer.isEmpty
+        connectButton.isEnabled = streamController.connection == nil
+        disconnectButton.isEnabled = streamController.connection != nil
+        clearButton.isEnabled = !streamController.dataBuffer.isEmpty
     }
 
     // MARK: - Actions
@@ -132,21 +131,42 @@ final class MainWindowController: NSWindowController {
             return
         }
 
-        let client = TCPClient(host: host, port: port)
-        client.delegate = self
-        tcpClient = client
-        client.connect()
+        streamController.onConnected = { [weak self] in
+            self?.showAlert("Connected", "Connected to \(host):\(port).")
+            self?.updateButtonStates()
+        }
+        streamController.onDataUpdated = { [weak self] in
+            guard let self = self else { return }
+            self.tableView.reloadData()
+            self.chartView.updateData(self.streamController.dataBuffer.values)
+            self.scrollToLatestRow()
+            self.updateButtonStates()
+        }
+        streamController.onDisconnected = { [weak self] message in
+            guard let self = self else { return }
+            self.updateButtonStates()
+            if let message = message {
+                self.showAlert("Disconnected", message)
+            }
+        }
+        streamController.onError = { [weak self] message in
+            guard let self = self else { return }
+            self.showAlert("Error", message)
+            // An AddStream failure tears the connection down; refresh buttons.
+            self.updateButtonStates()
+        }
+
+        streamController.connect(host: host, port: port)
         updateButtonStates()
     }
 
     @objc private func disconnectButtonClicked(_ sender: NSButton) {
-        tcpClient?.disconnect()
-        tcpClient = nil
+        streamController.disconnect()
         updateButtonStates()
     }
 
     @objc private func clearButtonClicked(_ sender: NSButton) {
-        dataBuffer.removeAll()
+        streamController.clear()
         tableView.reloadData()
         chartView.updateData([])
         updateButtonStates()
@@ -173,7 +193,7 @@ final class MainWindowController: NSWindowController {
 extension MainWindowController: NSTableViewDataSource, NSTableViewDelegate {
 
     func numberOfRows(in tableView: NSTableView) -> Int {
-        dataBuffer.values.count
+        streamController.dataBuffer.values.count
     }
 
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
@@ -194,47 +214,8 @@ extension MainWindowController: NSTableViewDataSource, NSTableViewDelegate {
                 textField.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
             ])
         }
-        cell.textField?.stringValue = String(format: "%.2f", dataBuffer.values[row])
+        cell.textField?.stringValue = String(format: "%.2f", streamController.dataBuffer.values[row])
         return cell
     }
 }
 
-// MARK: - TCPClientDelegate
-
-extension MainWindowController: TCPClientDelegate {
-
-    func tcpClientDidConnect(_ client: TCPClient) {
-        DispatchQueue.main.async {
-            self.showAlert("Connected", "Connected to \(client.host):\(client.port).")
-        }
-    }
-
-    func tcpClient(_ client: TCPClient, didReceiveData data: Data) {
-        // The kRPC UI wiring is a follow-up; until then, decode the legacy
-        // text-server stream as UTF-8 and let DataBuffer ignore non-numeric tokens.
-        let text = String(decoding: data, as: UTF8.self)
-        DispatchQueue.main.async {
-            self.dataBuffer.append(parsedFrom: text)
-            self.tableView.reloadData()
-            self.chartView.updateData(self.dataBuffer.values)
-            self.scrollToLatestRow()
-            self.updateButtonStates()
-        }
-    }
-
-    func tcpClientDidDisconnect(_ client: TCPClient) {
-        DispatchQueue.main.async {
-            self.tcpClient = nil
-            self.updateButtonStates()
-            self.showAlert("Disconnected", "The connection to \(client.host):\(client.port) was closed.")
-        }
-    }
-
-    func tcpClient(_ client: TCPClient, didFailWithError error: Error) {
-        DispatchQueue.main.async {
-            self.tcpClient = nil
-            self.updateButtonStates()
-            self.showAlert("Connection Failed", error.localizedDescription)
-        }
-    }
-}
