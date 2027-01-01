@@ -26,6 +26,7 @@
         B00000000000000000000046 /* KRPCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000036 /* KRPCConnection.swift */; };
         C00000000000000000000051 /* KRPCStreamController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000050 /* KRPCStreamController.swift */; };
         C00000000000000000000053 /* KRPCServerFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000052 /* KRPCServerFixture.swift */; };
+        C00000000000000000000055 /* KRPCStreamControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000054 /* KRPCStreamControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,6 +62,7 @@
         B00000000000000000000036 /* KRPCConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCConnection.swift; sourceTree = "<group>"; };
         C00000000000000000000050 /* KRPCStreamController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCStreamController.swift; sourceTree = "<group>"; };
         C00000000000000000000052 /* KRPCServerFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCServerFixture.swift; sourceTree = "<group>"; };
+        C00000000000000000000054 /* KRPCStreamControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRPCStreamControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +140,7 @@
                 B00000000000000000000035 /* KRPCFramingTests.swift */,
                 B00000000000000000000037 /* KRPCConnectionTests.swift */,
                 C00000000000000000000052 /* KRPCServerFixture.swift */,
+                C00000000000000000000054 /* KRPCStreamControllerTests.swift */,
             );
             path = HoustonTests;
             sourceTree = "<group>";
@@ -269,6 +272,7 @@
                 B00000000000000000000045 /* KRPCFramingTests.swift in Sources */,
                 B00000000000000000000047 /* KRPCConnectionTests.swift in Sources */,
                 C00000000000000000000053 /* KRPCServerFixture.swift in Sources */,
+                C00000000000000000000055 /* KRPCStreamControllerTests.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
