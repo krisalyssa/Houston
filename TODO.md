@@ -119,6 +119,23 @@ All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`)
   with the error detail (`didFailWithError` / unexpected-close paths in
   `KRPCStreamController`), no further callbacks land, and the buffer stays
   empty.
+- [x] **Verify the quiet-window assertions are not vacuous** — done by mutation
+  (A/B, same injection both ways): with the `waitForExpectations` fix the test
+  *fails* on `XCTAssertNil(disconnectedDetail)` ("injected during quiet
+  window"), while `main`'s blocking `DispatchSemaphore` version *passes* with
+  the same injection — the queued callback sits behind the blocked main thread
+  and the assertions never see it. So the fix is load-bearing, and the old
+  version was blind. Two caveats from running it:
+  - The injection was synthetic (it set `disconnectedDetail` directly). A real
+    stray `StreamUpdate` could not reach those assertions anyway: after a failed
+    `AddStream`, `failAddStream` nils `_streamID` and disconnects, so the
+    `guard let streamID` in `krpcConnection(_:didReceiveStreamUpdate:)` drops
+    the frame regardless of how the test waits.
+  - Therefore the quiet window is a **regression guard**, not a stray-data
+    detector — it catches someone making teardown fire `onDisconnected`, but it
+    cannot detect stray telemetry. Keep that distinction in mind for the
+    remaining "no further callbacks land" assertions below, which need the same
+    mutation check and the same honest framing.
 - [x] Reuse the fixture pattern from `KRPCConnectionTests.swift` —
   `KRPCServerFixture` / `ServerConnection` extracted into their own file
   (`HoustonTests/KRPCServerFixture.swift`). Lesson from PR #7: a fixture that

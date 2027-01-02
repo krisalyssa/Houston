@@ -164,10 +164,13 @@ final class KRPCStreamControllerTests: XCTestCase {
 
         // A quiet window proves nothing else lands: the teardown after the
         // failed AddStream is a local disconnect, so no disconnect callback
-        // follows and no stream data ever arrives.
-        let quiet = DispatchSemaphore(value: 0)
-        DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) { quiet.signal() }
-        XCTAssertEqual(quiet.wait(timeout: .now() + 2.0), .success)
+        // follows and no stream data ever arrives. Waiting on an expectation
+        // instead of blocking the main thread on a semaphore keeps the main
+        // run loop draining the main queue, so a callback dispatched during
+        // the window would actually run before the assertions below.
+        let quietElapsed = expectation(description: "quiet window elapsed")
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) { quietElapsed.fulfill() }
+        waitForExpectations(timeout: 2.0)
 
         XCTAssertNil(disconnectedDetail)
         XCTAssertNil(controller.connection)
