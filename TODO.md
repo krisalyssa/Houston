@@ -112,7 +112,16 @@ All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`)
     `testAddStreamErrorResponseAlertsAndTearsDownConnection`: the top-level
     error surfaces via `onError` with the server's description, teardown is a
     local disconnect (no `onDisconnected`), and the buffer stays empty.
-  - [ ] null/errored stream results
+  - [x] null/errored stream results —
+    `testNullAndMissingStreamResultsAreSkippedSilently` (null and
+    `hasResult`-absent frames are skipped silently and do not stop a later
+    valid value; quiet window is a regression guard that skipped results
+    never alert) and `testErroredStreamResultsAlertOncePerDistinctMessage`
+    (each distinct error alerts once via `onError`, duplicates suppressed,
+    exception-only errors fall back to the exception name, connection stays
+    up). Both mutation-checked: making null results alert fails the
+    quiet-window assertion; removing the dedup gate fails the equality
+    assertion (the duplicate shows up in `surfacedErrors`).
   - [ ] server `Disconnect`
 - [ ] Connection failure: fixture rejects the handshake (bad status or
   protocol version) and a nothing-listening port — `onDisconnected` fires
