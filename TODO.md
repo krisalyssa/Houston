@@ -107,8 +107,18 @@ All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`)
   `HoustonTests/KRPCStreamControllerTests.swift`, covering a full
   connect → AddStream → StreamUpdate flow against `KRPCServerFixture`,
   including a non-matching stream id that must be ignored.
-- [ ] Error paths: `AddStream` error response; null/errored stream results;
-  server `Disconnect`; connection failure.
+- [ ] Error paths:
+  - [x] `AddStream` error response —
+    `testAddStreamErrorResponseAlertsAndTearsDownConnection`: the top-level
+    error surfaces via `onError` with the server's description, teardown is a
+    local disconnect (no `onDisconnected`), and the buffer stays empty.
+  - [ ] null/errored stream results
+  - [ ] server `Disconnect`
+- [ ] Connection failure: fixture rejects the handshake (bad status or
+  protocol version) and a nothing-listening port — `onDisconnected` fires
+  with the error detail (`didFailWithError` / unexpected-close paths in
+  `KRPCStreamController`), no further callbacks land, and the buffer stays
+  empty.
 - [x] Reuse the fixture pattern from `KRPCConnectionTests.swift` —
   `KRPCServerFixture` / `ServerConnection` extracted into their own file
   (`HoustonTests/KRPCServerFixture.swift`). Lesson from PR #7: a fixture that

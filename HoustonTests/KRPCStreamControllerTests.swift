@@ -95,6 +95,87 @@ final class KRPCStreamControllerTests: XCTestCase {
         controller.disconnect()
     }
 
+    // MARK: - Error paths
+
+    func testAddStreamErrorResponseAlertsAndTearsDownConnection() throws {
+        let server = try KRPCServerFixture()
+        defer { server.stop() }
+
+        let connected = expectation(description: "controller connected")
+        let errorAlerted = expectation(description: "AddStream error surfaced")
+        let holdOpen = DispatchSemaphore(value: 0)
+
+        // Callbacks fire on the main queue; the test reads these after
+        // waitForExpectations, which drains the main queue.
+        var surfacedErrors: [String] = []
+        var disconnectedDetail: String?
+
+        let controller = KRPCStreamController()
+        controller.onConnected = { connected.fulfill() }
+        controller.onError = { message in
+            surfacedErrors.append(message)
+            errorAlerted.fulfill()
+        }
+        controller.onDisconnected = { detail in disconnectedDetail = detail }
+
+        server.start { connection in
+            // 1. Handshake succeeds so the controller proceeds to AddStream.
+            let handshakeFrame = try connection.readFrame()
+            var handshake = Krpc_Schema_Message()
+            try handshake.merge(serializedData: handshakeFrame)
+            guard case .connectionRequest = handshake.content else {
+                XCTFail("expected a connection request")
+                return
+            }
+            try connection.sendFrame(krpcHandshakeResponse())
+
+            // 2. The controller must send the AddStream request before the
+            // error response lands.
+            let requestFrame = try connection.readFrame()
+            var requestMessage = Krpc_Schema_Message()
+            try requestMessage.merge(serializedData: requestFrame)
+            guard case .request(let request) = requestMessage.content else {
+                XCTFail("expected a request")
+                return
+            }
+            XCTAssertEqual(request.id, 1)
+            XCTAssertEqual(request.calls.first?.service, "KRPC")
+            XCTAssertEqual(request.calls.first?.procedure, "AddStream")
+
+            // 3. Reject AddStream with a top-level error.
+            var error = Krpc_Schema_Error()
+            error.service = "KRPC"
+            error.exception = "InvalidArguments"
+            error.description_p = "AddStream expects a ProcedureCall argument"
+            try connection.sendFrame(krpcResponse(id: 1, results: [], error: error))
+
+            // Keep the socket open until the test has made its assertions, so
+            // the fixture's close-after-handler doesn't race the client's
+            // terminal state.
+            _ = holdOpen.wait(timeout: .now() + 20)
+        }
+
+        controller.connect(host: "127.0.0.1", port: Int(server.port))
+        waitForExpectations(timeout: 10.0)
+
+        // The server's error description is surfaced through onError.
+        XCTAssertEqual(surfacedErrors,
+                       ["Failed to add stream: AddStream expects a ProcedureCall argument"])
+
+        // A quiet window proves nothing else lands: the teardown after the
+        // failed AddStream is a local disconnect, so no disconnect callback
+        // follows and no stream data ever arrives.
+        let quiet = DispatchSemaphore(value: 0)
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) { quiet.signal() }
+        XCTAssertEqual(quiet.wait(timeout: .now() + 2.0), .success)
+
+        XCTAssertNil(disconnectedDetail)
+        XCTAssertNil(controller.connection)
+        XCTAssertTrue(controller.dataBuffer.values.isEmpty)
+
+        holdOpen.signal()
+    }
+
     // MARK: - Helpers
 
     private static let uint64Type: Krpc_Schema_Type = {
