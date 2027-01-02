@@ -119,6 +119,16 @@ All implemented in `KRPCStreamController` (`Houston/KRPCStreamController.swift`)
   with the error detail (`didFailWithError` / unexpected-close paths in
   `KRPCStreamController`), no further callbacks land, and the buffer stays
   empty.
+- [ ] **Prove the quiet-window assertions are not vacuous.** A green run does
+  not show they bite: `testAddStreamErrorResponseAlertsAndTearsDownConnection`
+  also passed on `main` with the blocking `DispatchSemaphore` wait, because the
+  main thread was blocked and a stray callback could not run — the
+  "nothing else lands" assertions passed for the wrong reason. The fix
+  (`waitForExpectations`, so the main run loop keeps draining) is correct by
+  inspection but unverified. Confirm it by mutation: have the fixture emit a
+  second `StreamUpdate` during the quiet window and check the test now *fails*
+  (it would not have without the fix). Any future test that asserts "no further
+  callbacks land" needs the same check.
 - [x] Reuse the fixture pattern from `KRPCConnectionTests.swift` —
   `KRPCServerFixture` / `ServerConnection` extracted into their own file
   (`HoustonTests/KRPCServerFixture.swift`). Lesson from PR #7: a fixture that
